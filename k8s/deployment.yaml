@@ -16,8 +16,8 @@ spec:
     spec:
       containers:
         - name: restaurantly
-          image: restaurantly:latest
-          imagePullPolicy: IfNotPresent
+          image: aa3000/restaurantly:latest
+          imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 80
