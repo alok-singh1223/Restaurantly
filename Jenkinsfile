@@ -6,6 +6,7 @@ pipeline {
         DOCKER_CREDENTIALS_ID = 'dockerhub-credentials'
         KUBE_CONFIG_CREDENTIALS_ID = 'kubeconfig'
         IMAGE_TAG = "${env.BUILD_NUMBER}"
+        DOCKER_HOST = 'npipe:////./pipe/dockerDesktopLinuxEngine'
     }
 
     stages {
