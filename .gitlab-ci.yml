@@ -1,0 +1,16 @@
+stages:
+  - test
+
+validate-restaurantly:
+  stage: test
+  image: alpine:3.21
+
+  script:
+    - echo "Starting Restaurantly CI/CD pipeline"
+    - echo "Checking project files..."
+    - test -f Dockerfile
+    - test -d k8s
+    - echo "Restaurantly validation successful!"
+
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "trigger"'
