@@ -1,0 +1,42 @@
+
+name: Sync Restaurantly to GitLab
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  sync-to-gitlab:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout GitHub repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Mirror GitHub to GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GITLAB_REPO: ${{ secrets.GITLAB_REPO }}
+        run: |
+          git clone --mirror \
+            "https://github.com/${GITHUB_REPOSITORY}.git" \
+            restaurantly.git
+
+          AUTH_URL="https://oauth2:${GITLAB_TOKEN}@${https://gitlab.com/falconalok16/restaurantly.git}"
+
+          git -C restaurantly.git push --mirror "$AUTH_URL"
+
+      - name: Trigger GitLab CI/CD
+        if: github.ref == 'refs/heads/main'
+        env:
+          TRIGGER_TOKEN: ${{ secrets.GITLAB_TRIGGER_TOKEN }}
+          PROJECT_ID: ${{ secrets.GITLAB_PROJECT_ID }}
+        run: |
+          curl --fail --request POST \
+            --form "token=${TRIGGER_TOKEN}" \
+            --form "ref=main" \
+            "https://gitlab.com/api/v4/projects/${PROJECT_ID}/trigger/pipeline"
