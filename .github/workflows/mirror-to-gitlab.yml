@@ -34,7 +34,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         env:
           TRIGGER_TOKEN: ${{ secrets.GITLAB_TRIGGER_TOKEN }}
-          PROJECT_ID: ${{ secrets.GITLAB_PROJECT_ID }}
+          PROJECT_ID: 90771879
         run: |
           curl --fail --request POST \
             --form "token=${TRIGGER_TOKEN}" \
