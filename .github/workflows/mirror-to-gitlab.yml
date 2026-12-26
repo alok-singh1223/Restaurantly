@@ -26,7 +26,7 @@ jobs:
             "https://github.com/${GITHUB_REPOSITORY}.git" \
             restaurantly.git
 
-          AUTH_URL="https://oauth2:${GITLAB_TOKEN}@${https://gitlab.com/falconalok16/restaurantly.git}"
+          AUTH_URL="https://oauth2:${GITLAB_TOKEN}@${GITLAB_REPO#https://}"
 
           git -C restaurantly.git push --mirror "$AUTH_URL"
 
